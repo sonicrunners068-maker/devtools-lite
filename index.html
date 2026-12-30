@@ -1,1 +1,143 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevTools Lite - Developer Toolkit</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#e8edf8;font-family:Inter,Arial,sans-serif}
+header{padding:24px 7%;border-bottom:1px solid #202a40;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:800;color:#8b9cff}
+.logo span{color:white}
+header a{color:#aebbd2;text-decoration:none}
+main{max-width:1100px;margin:55px auto;padding:0 22px}
+.hero{text-align:center;margin-bottom:40px}
+.hero h1{font-size:clamp(32px,5vw,52px);margin:10px 0}
+.hero h1 span{color:#8b9cff}
+.hero p{color:#9ba9c2;line-height:1.7}
+.search{display:block;width:100%;max-width:450px;margin:25px auto;padding:14px 18px;background:#131c30;border:1px solid #293651;border-radius:10px;color:white;outline:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:#121a2c;border:1px solid #25314a;border-radius:15px;padding:21px;transition:.2s}
+.card:hover{border-color:#8495ff;transform:translateY(-3px)}
+.card h2{font-size:19px;margin:0 0 8px}
+.card p{color:#98a6be;font-size:13px;margin-bottom:16px}
+textarea{width:100%;height:115px;resize:vertical;background:#0a1120;border:1px solid #293651;border-radius:9px;padding:12px;color:#e8edf8;font:13px monospace;outline:none}
+button{background:#7185ff;color:white;border:0;border-radius:8px;padding:10px 14px;margin-top:10px;cursor:pointer;font-weight:700}
+button:hover{background:#596fe8}
+.output{margin-top:12px;min-height:20px;color:#a9b8ff;font-size:13px;overflow-wrap:anywhere;white-space:pre-wrap}
+footer{text-align:center;color:#71809b;padding:45px 15px;font-size:13px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">DevTools<span> Lite</span></div>
+<a href="https://github.com" target="_blank">Open Source ↗</a>
+</header>
+<main>
+<section class="hero">
+<div style="color:#91a2ff;font-size:13px">YOUR EVERYDAY DEVELOPER TOOLKIT</div>
+<h1>Simple tools. <span>Better workflow.</span></h1>
+<p>Useful developer utilities in one place.<br>No account. No installation. Just get things done.</p>
+<input class="search" id="search" placeholder="Search tools..." oninput="filterTools()">
+</section>
+<section class="grid" id="tools">
+
+<div class="card" data-name="json formatter">
+<h2>⌘ JSON Formatter</h2>
+<p>Format and validate JSON data.</p>
+<textarea id="json" placeholder='{"name":"DevTools","active":true}'></textarea>
+<button onclick="formatJSON()">Format JSON</button>
+<div class="output" id="jsonOut"></div>
+</div>
+
+<div class="card" data-name="base64 encoder decoder">
+<h2>⇄ Base64 Converter</h2>
+<p>Encode or decode Base64 text.</p>
+<textarea id="base" placeholder="Enter your text..."></textarea>
+<button onclick="base64(true)">Encode</button>
+<button onclick="base64(false)">Decode</button>
+<div class="output" id="baseOut"></div>
+</div>
+
+<div class="card" data-name="text counter">
+<h2>✎ Text Counter</h2>
+<p>Count characters, words and lines.</p>
+<textarea id="textInput" placeholder="Start typing..." oninput="countText()"></textarea>
+<div class="output" id="countOut">Characters: 0 | Words: 0 | Lines: 0</div>
+</div>
+
+<div class="card" data-name="url encoder decoder">
+<h2>🔗 URL Converter</h2>
+<p>Encode or decode URL components.</p>
+<textarea id="urlInput" placeholder="Enter URL text..."></textarea>
+<button onclick="convertURL(true)">Encode</button>
+<button onclick="convertURL(false)">Decode</button>
+<div class="output" id="urlOut"></div>
+</div>
+
+<div class="card" data-name="uuid generator">
+<h2>✧ UUID Generator</h2>
+<p>Create a random unique identifier.</p>
+<textarea id="uuidOut" readonly placeholder="Your UUID will appear here..."></textarea>
+<button onclick="makeUUID()">Generate UUID</button>
+</div>
+
+<div class="card" data-name="color converter">
+<h2>◉ Color Converter</h2>
+<p>Convert HEX colors to RGB values.</p>
+<input id="color" type="color" value="#7185ff" style="width:100%;height:45px;background:#0a1120;border:0;cursor:pointer">
+<button onclick="convertColor()">Convert Color</button>
+<div class="output" id="colorOut"></div>
+</div>
+
+</section>
+</main>
+<footer>DevTools Lite · Open source developer utilities · Made for everyone.</footer>
+<script>
+function formatJSON(){
+try{
+const value=JSON.parse(document.getElementById('json').value);
+document.getElementById('json').value=JSON.stringify(value,null,2);
+document.getElementById('jsonOut').textContent='✓ Valid JSON';
+}catch(e){document.getElementById('jsonOut').textContent='Invalid JSON: '+e.message}
+}
+function base64(encode){
+const input=document.getElementById('base').value;
+try{
+const result=encode?btoa(unescape(encodeURIComponent(input))):decodeURIComponent(escape(atob(input)));
+document.getElementById('baseOut').textContent=result;
+}catch(e){document.getElementById('baseOut').textContent='Invalid input'}
+}
+function countText(){
+const t=document.getElementById('textInput').value;
+const words=t.trim()?t.trim().split(/\s+/).length:0;
+document.getElementById('countOut').textContent=`Characters: ${t.length} | Words: ${words} | Lines: ${t?t.split('\n').length:0}`;
+}
+function convertURL(encode){
+try{
+const input=document.getElementById('urlInput').value;
+document.getElementById('urlOut').textContent=encode?encodeURIComponent(input):decodeURIComponent(input);
+}catch(e){document.getElementById('urlOut').textContent='Invalid input'}
+}
+function makeUUID(){
+const id=crypto.randomUUID();
+document.getElementById('uuidOut').value=id;
+}
+function convertColor(){
+const hex=document.getElementById('color').value;
+const n=parseInt(hex.slice(1),16);
+document.getElementById('colorOut').textContent=`HEX: ${hex.toUpperCase()}\nRGB: ${n>>16}, ${(n>>8)&255}, ${n&255}`;
+}
+function filterTools(){
+const q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(card=>{
+card.classList.toggle('hidden',!card.dataset.name.includes(q));
+});
+}
+</script>
+</body>
+</html>
+
