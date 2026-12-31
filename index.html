@@ -1,143 +1,303 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DevTools Lite - Developer Toolkit</title>
+<meta name="description" content="DevTools Lite - Ücretsiz, hızlı ve kullanışlı çevrimiçi geliştirici araçları.">
+<title>DevTools Lite — Developer Toolkit</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --bg:#0c1018;
+  --panel:#121925;
+  --panel2:#171f2d;
+  --border:#273244;
+  --text:#edf1f8;
+  --muted:#8996a9;
+  --accent:#8b9cff;
+  --accent2:#7185ef;
+  --success:#65c99a;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#0b1020;color:#e8edf8;font-family:Inter,Arial,sans-serif}
-header{padding:24px 7%;border-bottom:1px solid #202a40;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:800;color:#8b9cff}
-.logo span{color:white}
-header a{color:#aebbd2;text-decoration:none}
-main{max-width:1100px;margin:55px auto;padding:0 22px}
-.hero{text-align:center;margin-bottom:40px}
-.hero h1{font-size:clamp(32px,5vw,52px);margin:10px 0}
-.hero h1 span{color:#8b9cff}
-.hero p{color:#9ba9c2;line-height:1.7}
-.search{display:block;width:100%;max-width:450px;margin:25px auto;padding:14px 18px;background:#131c30;border:1px solid #293651;border-radius:10px;color:white;outline:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-.card{background:#121a2c;border:1px solid #25314a;border-radius:15px;padding:21px;transition:.2s}
-.card:hover{border-color:#8495ff;transform:translateY(-3px)}
-.card h2{font-size:19px;margin:0 0 8px}
-.card p{color:#98a6be;font-size:13px;margin-bottom:16px}
-textarea{width:100%;height:115px;resize:vertical;background:#0a1120;border:1px solid #293651;border-radius:9px;padding:12px;color:#e8edf8;font:13px monospace;outline:none}
-button{background:#7185ff;color:white;border:0;border-radius:8px;padding:10px 14px;margin-top:10px;cursor:pointer;font-weight:700}
-button:hover{background:#596fe8}
-.output{margin-top:12px;min-height:20px;color:#a9b8ff;font-size:13px;overflow-wrap:anywhere;white-space:pre-wrap}
-footer{text-align:center;color:#71809b;padding:45px 15px;font-size:13px}
-.hidden{display:none}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:'DM Sans',Arial,sans-serif;line-height:1.6
+}
+header{
+ height:72px;border-bottom:1px solid var(--border);
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 max(calc((100% - 1120px)/2),24px);
+ background:#0e141e;
+}
+.logo{font-size:21px;font-weight:800;letter-spacing:-.7px}
+.logo span{color:var(--accent)}
+nav a{color:#b3bfd0;text-decoration:none;font-size:13px}
+nav a:hover{color:white}
+main{max-width:1120px;margin:auto;padding:55px 24px 75px}
+.hero{text-align:center;margin-bottom:42px}
+.eyebrow{
+ color:var(--accent);font-size:11px;font-weight:700;
+ letter-spacing:2px;text-transform:uppercase
+}
+h1{font-size:clamp(34px,5vw,49px);line-height:1.15;letter-spacing:-2px;margin:14px 0}
+h1 span{color:var(--accent)}
+.hero p{color:var(--muted);font-size:15px;margin:12px 0 24px}
+.search-wrap{max-width:470px;margin:auto;position:relative}
+.search-wrap input{
+ width:100%;padding:14px 17px 14px 43px;
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:9px;color:white;font:inherit;font-size:13px;outline:none
+}
+.search-wrap input:focus,textarea:focus{border-color:var(--accent)}
+.search-icon{position:absolute;left:16px;top:11px;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.section-head h2{font-size:16px;margin:0}
+.section-head span{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:12px;padding:21px;min-width:0;
+ transition:border-color .2s,transform .2s
+}
+.card:hover{border-color:#53658b;transform:translateY(-2px)}
+.card-top{display:flex;align-items:center;gap:11px;margin-bottom:7px}
+.icon{
+ width:34px;height:34px;display:grid;place-items:center;
+ border:1px solid #34415a;border-radius:9px;
+ color:var(--accent);font-size:16px;background:#1a2436
+}
+.card h3{font-size:14px;margin:0;font-weight:700}
+.card p{font-size:12px;color:var(--muted);margin:0 0 15px}
+textarea{
+ display:block;width:100%;min-height:108px;resize:vertical;
+ padding:12px;background:#0b111b;border:1px solid #293548;
+ border-radius:8px;color:var(--text);font:12px/1.6 monospace;
+ outline:none
+}
+input[type=color]{width:100%;height:43px;border:1px solid var(--border);
+ border-radius:8px;background:#0b111b;padding:4px;cursor:pointer}
+button{
+ border:0;border-radius:7px;padding:9px 13px;
+ background:var(--accent2);color:#fff;font:600 12px 'DM Sans',sans-serif;
+ cursor:pointer;transition:.2s
+}
+button:hover{background:#91a0ff}
+button.secondary{background:#202b3e;border:1px solid #35435a;color:#dce4f2}
+button.secondary:hover{background:#2c3b53}
+.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.output{
+ color:#aab8ff;font-size:12px;margin-top:11px;
+ overflow-wrap:anywhere;white-space:pre-wrap;min-height:18px
+}
+.stats{color:#9caac0;font-size:11px;margin-top:10px}
+.hidden{display:none!important}
+.wide{grid-column:span 1}
+.preview{
+ background:#0b111b;border:1px solid var(--border);
+ border-radius:8px;padding:12px;margin-top:10px;
+ min-height:50px;overflow-wrap:anywhere;font-size:13px
+}
+.preview h1,.preview h2,.preview h3{letter-spacing:normal}
+.preview h1{font-size:23px}
+.preview h2{font-size:19px}
+.preview h3{font-size:16px}
+.empty{text-align:center;color:var(--muted);padding:40px;display:none}
+footer{
+ border-top:1px solid var(--border);padding:26px 20px;
+ text-align:center;color:#77869c;font-size:12px
+}
+footer strong{color:#aebbd0}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:570px){
+ header{height:62px;padding:0 18px}
+ main{padding:40px 16px 55px}
+ .grid{grid-template-columns:1fr}
+ h1{letter-spacing:-1.4px}
+ .card{padding:18px}
+ .section-head span{display:none}
+}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">DevTools<span> Lite</span></div>
-<a href="https://github.com" target="_blank">Open Source ↗</a>
+ <div class="logo">DevTools <span>Lite.</span></div>
+ <nav><a href="https://github.com/sonicrunners068-maker/devtools-lite" target="_blank">GitHub ↗</a></nav>
 </header>
+
 <main>
 <section class="hero">
-<div style="color:#91a2ff;font-size:13px">YOUR EVERYDAY DEVELOPER TOOLKIT</div>
-<h1>Simple tools. <span>Better workflow.</span></h1>
-<p>Useful developer utilities in one place.<br>No account. No installation. Just get things done.</p>
-<input class="search" id="search" placeholder="Search tools..." oninput="filterTools()">
+ <div class="eyebrow">Developer Toolkit</div>
+ <h1>Build smarter.<br><span>Work faster.</span></h1>
+ <p>Günlük geliştirme işleriniz için basit, hızlı ve ücretsiz araçlar.</p>
+ <div class="search-wrap">
+  <span class="search-icon">⌕</span>
+  <input id="search" placeholder="Bir araç ara..." oninput="filterTools()">
+ </div>
 </section>
+
+<div class="section-head">
+ <h2>Geliştirici araçları</h2>
+ <span id="toolCount">8 araç</span>
+</div>
+
 <section class="grid" id="tools">
 
-<div class="card" data-name="json formatter">
-<h2>⌘ JSON Formatter</h2>
-<p>Format and validate JSON data.</p>
-<textarea id="json" placeholder='{"name":"DevTools","active":true}'></textarea>
-<button onclick="formatJSON()">Format JSON</button>
-<div class="output" id="jsonOut"></div>
+<div class="card" data-name="json formatter biçimlendirici">
+ <div class="card-top"><div class="icon">{ }</div><h3>JSON Formatter</h3></div>
+ <p>JSON verilerinizi düzenleyin ve doğrulayın.</p>
+ <textarea id="json" placeholder='{"name":"DevTools","active":true}'></textarea>
+ <div class="actions"><button onclick="formatJSON()">Biçimlendir</button><button class="secondary" onclick="copyValue('json')">Kopyala</button></div>
+ <div class="output" id="jsonOut"></div>
 </div>
 
-<div class="card" data-name="base64 encoder decoder">
-<h2>⇄ Base64 Converter</h2>
-<p>Encode or decode Base64 text.</p>
-<textarea id="base" placeholder="Enter your text..."></textarea>
-<button onclick="base64(true)">Encode</button>
-<button onclick="base64(false)">Decode</button>
-<div class="output" id="baseOut"></div>
+<div class="card" data-name="base64 encoder decoder dönüştürücü">
+ <div class="card-top"><div class="icon">⇄</div><h3>Base64 Converter</h3></div>
+ <p>Metinleri Base64 formatına dönüştürün.</p>
+ <textarea id="base" placeholder="Metninizi buraya girin..."></textarea>
+ <div class="actions"><button onclick="base64(true)">Kodla</button><button class="secondary" onclick="base64(false)">Çöz</button><button class="secondary" onclick="copyValue('base')">Kopyala</button></div>
+ <div class="output" id="baseOut"></div>
 </div>
 
-<div class="card" data-name="text counter">
-<h2>✎ Text Counter</h2>
-<p>Count characters, words and lines.</p>
-<textarea id="textInput" placeholder="Start typing..." oninput="countText()"></textarea>
-<div class="output" id="countOut">Characters: 0 | Words: 0 | Lines: 0</div>
+<div class="card" data-name="text counter metin sayacı kelime karakter">
+ <div class="card-top"><div class="icon">Aa</div><h3>Text Counter</h3></div>
+ <p>Karakter, kelime ve satır sayısını hesaplayın.</p>
+ <textarea id="textInput" placeholder="Yazmaya başlayın..." oninput="countText()"></textarea>
+ <div class="stats" id="countOut">Karakter: 0 · Kelime: 0 · Satır: 0</div>
 </div>
 
 <div class="card" data-name="url encoder decoder">
-<h2>🔗 URL Converter</h2>
-<p>Encode or decode URL components.</p>
-<textarea id="urlInput" placeholder="Enter URL text..."></textarea>
-<button onclick="convertURL(true)">Encode</button>
-<button onclick="convertURL(false)">Decode</button>
-<div class="output" id="urlOut"></div>
+ <div class="card-top"><div class="icon">↗</div><h3>URL Converter</h3></div>
+ <p>URL metinlerini kodlayın veya çözün.</p>
+ <textarea id="urlInput" placeholder="URL metnini girin..."></textarea>
+ <div class="actions"><button onclick="convertURL(true)">Kodla</button><button class="secondary" onclick="convertURL(false)">Çöz</button><button class="secondary" onclick="copyValue('urlInput')">Kopyala</button></div>
+ <div class="output" id="urlOut"></div>
 </div>
 
-<div class="card" data-name="uuid generator">
-<h2>✧ UUID Generator</h2>
-<p>Create a random unique identifier.</p>
-<textarea id="uuidOut" readonly placeholder="Your UUID will appear here..."></textarea>
-<button onclick="makeUUID()">Generate UUID</button>
+<div class="card" data-name="uuid generator oluşturucu">
+ <div class="card-top"><div class="icon">✧</div><h3>UUID Generator</h3></div>
+ <p>Benzersiz tanımlayıcılar oluşturun.</p>
+ <textarea id="uuidOut" readonly placeholder="UUID burada görünecek..."></textarea>
+ <div class="actions"><button onclick="makeUUID()">UUID oluştur</button><button class="secondary" onclick="copyValue('uuidOut')">Kopyala</button></div>
 </div>
 
-<div class="card" data-name="color converter">
-<h2>◉ Color Converter</h2>
-<p>Convert HEX colors to RGB values.</p>
-<input id="color" type="color" value="#7185ff" style="width:100%;height:45px;background:#0a1120;border:0;cursor:pointer">
-<button onclick="convertColor()">Convert Color</button>
-<div class="output" id="colorOut"></div>
+<div class="card" data-name="color converter renk hex rgb">
+ <div class="card-top"><div class="icon">◉</div><h3>Color Converter</h3></div>
+ <p>HEX renklerini RGB değerlerine dönüştürün.</p>
+ <input id="color" type="color" value="#8295ff">
+ <div class="actions"><button onclick="convertColor()">Dönüştür</button></div>
+ <div class="output" id="colorOut">HEX: #8295FF</div>
+</div>
+
+<div class="card" data-name="css gradient gradient generator">
+ <div class="card-top"><div class="icon">◒</div><h3>CSS Gradient</h3></div>
+ <p>CSS için renk geçişleri oluşturun.</p>
+ <div style="display:flex;gap:12px;margin-bottom:12px">
+  <div style="flex:1"><label style="font-size:11px;color:var(--muted)">Renk 1</label><input type="color" id="grad1" value="#7185ef"></div>
+  <div style="flex:1"><label style="font-size:11px;color:var(--muted)">Renk 2</label><input type="color" id="grad2" value="#a17cf4"></div>
+ </div>
+ <div id="gradientPreview" style="height:55px;border-radius:8px;border:1px solid var(--border)"></div>
+ <div class="actions"><button onclick="makeGradient()">CSS oluştur</button><button class="secondary" onclick="copyGradient()">CSS kopyala</button></div>
+ <div class="output" id="gradientOut"></div>
+</div>
+
+<div class="card" data-name="markdown preview markdown editor">
+ <div class="card-top"><div class="icon">M↓</div><h3>Markdown Preview</h3></div>
+ <p>Markdown metninizin önizlemesini görün.</p>
+ <textarea id="markdown" placeholder="# Merhaba&#10;&#10;Markdown metninizi yazın..." oninput="previewMarkdown()"></textarea>
+ <div class="preview" id="markdownPreview">Önizleme burada görünecek.</div>
 </div>
 
 </section>
+<div class="empty" id="empty">Aramanızla eşleşen araç bulunamadı.</div>
 </main>
-<footer>DevTools Lite · Open source developer utilities · Made for everyone.</footer>
+
+<footer>
+ <strong>DevTools Lite</strong> · Açık kaynak geliştirici araçları<br>
+ <span style="display:inline-block;margin-top:6px">Ücretsiz. Basit. Herkes için.</span>
+</footer>
+
 <script>
 function formatJSON(){
-try{
-const value=JSON.parse(document.getElementById('json').value);
-document.getElementById('json').value=JSON.stringify(value,null,2);
-document.getElementById('jsonOut').textContent='✓ Valid JSON';
-}catch(e){document.getElementById('jsonOut').textContent='Invalid JSON: '+e.message}
+ const el=document.getElementById('json'),out=document.getElementById('jsonOut');
+ try{el.value=JSON.stringify(JSON.parse(el.value),null,2);out.textContent='✓ Geçerli JSON';}
+ catch(e){out.textContent='Geçersiz JSON: '+e.message;}
 }
 function base64(encode){
-const input=document.getElementById('base').value;
-try{
-const result=encode?btoa(unescape(encodeURIComponent(input))):decodeURIComponent(escape(atob(input)));
-document.getElementById('baseOut').textContent=result;
-}catch(e){document.getElementById('baseOut').textContent='Invalid input'}
+ const el=document.getElementById('base');
+ try{
+ el.value=encode?btoa(unescape(encodeURIComponent(el.value))):decodeURIComponent(escape(atob(el.value)));
+ document.getElementById('baseOut').textContent='✓ İşlem tamamlandı';
+ }catch(e){document.getElementById('baseOut').textContent='Geçersiz giriş veya Base64 verisi.';}
 }
 function countText(){
-const t=document.getElementById('textInput').value;
-const words=t.trim()?t.trim().split(/\s+/).length:0;
-document.getElementById('countOut').textContent=`Characters: ${t.length} | Words: ${words} | Lines: ${t?t.split('\n').length:0}`;
+ const t=document.getElementById('textInput').value;
+ const words=t.trim()?t.trim().split(/\s+/u).length:0;
+ document.getElementById('countOut').textContent=
+ `Karakter: ${[...t].length} · Kelime: ${words} · Satır: ${t?t.split('\n').length:0}`;
 }
 function convertURL(encode){
-try{
-const input=document.getElementById('urlInput').value;
-document.getElementById('urlOut').textContent=encode?encodeURIComponent(input):decodeURIComponent(input);
-}catch(e){document.getElementById('urlOut').textContent='Invalid input'}
+ const el=document.getElementById('urlInput');
+ try{
+ el.value=encode?encodeURIComponent(el.value):decodeURIComponent(el.value);
+ document.getElementById('urlOut').textContent='✓ İşlem tamamlandı';
+ }catch(e){document.getElementById('urlOut').textContent='Geçersiz URL kodlaması.';}
 }
 function makeUUID(){
-const id=crypto.randomUUID();
-document.getElementById('uuidOut').value=id;
+ document.getElementById('uuidOut').value=crypto.randomUUID();
 }
 function convertColor(){
-const hex=document.getElementById('color').value;
-const n=parseInt(hex.slice(1),16);
-document.getElementById('colorOut').textContent=`HEX: ${hex.toUpperCase()}\nRGB: ${n>>16}, ${(n>>8)&255}, ${n&255}`;
+ const hex=document.getElementById('color').value;
+ const n=parseInt(hex.slice(1),16);
+ document.getElementById('colorOut').textContent=`HEX: ${hex.toUpperCase()}\nRGB: ${n>>16}, ${(n>>8)&255}, ${n&255}`;
+}
+function makeGradient(){
+ const a=document.getElementById('grad1').value;
+ const b=document.getElementById('grad2').value;
+ const css=`background: linear-gradient(135deg, ${a}, ${b});`;
+ document.getElementById('gradientPreview').style.background=`linear-gradient(135deg,${a},${b})`;
+ document.getElementById('gradientOut').textContent=css;
+}
+function copyGradient(){
+ if(!document.getElementById('gradientOut').textContent)makeGradient();
+ navigator.clipboard.writeText(document.getElementById('gradientOut').textContent);
+ document.getElementById('gradientOut').textContent+=' ✓ Copied';
+}
+async function copyValue(id){
+ const el=document.getElementById(id);
+ try{
+ await navigator.clipboard.writeText(el.value);
+ const out=document.getElementById(id+'Out');
+ if(out)out.textContent='✓ Kopyalandı';
+ }catch(e){alert('Kopyalama başarısız. Metni elle seçebilirsiniz.');}
 }
 function filterTools(){
-const q=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('.card').forEach(card=>{
-card.classList.toggle('hidden',!card.dataset.name.includes(q));
-});
+ const q=document.getElementById('search').value.toLowerCase();
+ let count=0;
+ document.querySelectorAll('.card').forEach(card=>{
+ const show=card.dataset.name.toLowerCase().includes(q);
+ card.classList.toggle('hidden',!show);
+ if(show)count++;
+ });
+ document.getElementById('empty').style.display=count?'none':'block';
+ document.getElementById('toolCount').textContent=count+' araç';
 }
+function previewMarkdown(){
+ const input=document.getElementById('markdown').value;
+ let html=input.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ html=html.replace(/^### (.*)$/gm,'<h3>$1</h3>')
+ .replace(/^## (.*)$/gm,'<h2>$1</h2>')
+ .replace(/^# (.*)$/gm,'<h1>$1</h1>')
+ .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+ .replace(/\*(.*?)\*/g,'<em>$1</em>')
+ .replace(/`(.*?)`/g,'<code>$1</code>')
+ .replace(/\n/g,'<br>');
+ document.getElementById('markdownPreview').innerHTML=html||'Önizleme burada görünecek.';
+}
+document.getElementById('grad1').addEventListener('input',makeGradient);
+document.getElementById('grad2').addEventListener('input',makeGradient);
+makeGradient();
 </script>
 </body>
 </html>
-
