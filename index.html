@@ -1,303 +1,83 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="DevTools Lite - Ücretsiz, hızlı ve kullanışlı çevrimiçi geliştirici araçları.">
+<meta name="description" content="DevTools Lite — günlük geliştirme işleri için ücretsiz ve kullanışlı araçlar.">
 <title>DevTools Lite — Developer Toolkit</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
-
-:root{
-  --bg:#0c1018;
-  --panel:#121925;
-  --panel2:#171f2d;
-  --border:#273244;
-  --text:#edf1f8;
-  --muted:#8996a9;
-  --accent:#8b9cff;
-  --accent2:#7185ef;
-  --success:#65c99a;
-}
-*{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:'DM Sans',Arial,sans-serif;line-height:1.6
-}
-header{
- height:72px;border-bottom:1px solid var(--border);
- display:flex;align-items:center;justify-content:space-between;
- padding:0 max(calc((100% - 1120px)/2),24px);
- background:#0e141e;
-}
-.logo{font-size:21px;font-weight:800;letter-spacing:-.7px}
-.logo span{color:var(--accent)}
-nav a{color:#b3bfd0;text-decoration:none;font-size:13px}
-nav a:hover{color:white}
-main{max-width:1120px;margin:auto;padding:55px 24px 75px}
-.hero{text-align:center;margin-bottom:42px}
-.eyebrow{
- color:var(--accent);font-size:11px;font-weight:700;
- letter-spacing:2px;text-transform:uppercase
-}
-h1{font-size:clamp(34px,5vw,49px);line-height:1.15;letter-spacing:-2px;margin:14px 0}
-h1 span{color:var(--accent)}
-.hero p{color:var(--muted);font-size:15px;margin:12px 0 24px}
-.search-wrap{max-width:470px;margin:auto;position:relative}
-.search-wrap input{
- width:100%;padding:14px 17px 14px 43px;
- background:var(--panel);border:1px solid var(--border);
- border-radius:9px;color:white;font:inherit;font-size:13px;outline:none
-}
-.search-wrap input:focus,textarea:focus{border-color:var(--accent)}
-.search-icon{position:absolute;left:16px;top:11px;color:var(--muted)}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
-.section-head h2{font-size:16px;margin:0}
-.section-head span{color:var(--muted);font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.card{
- background:var(--panel);border:1px solid var(--border);
- border-radius:12px;padding:21px;min-width:0;
- transition:border-color .2s,transform .2s
-}
-.card:hover{border-color:#53658b;transform:translateY(-2px)}
-.card-top{display:flex;align-items:center;gap:11px;margin-bottom:7px}
-.icon{
- width:34px;height:34px;display:grid;place-items:center;
- border:1px solid #34415a;border-radius:9px;
- color:var(--accent);font-size:16px;background:#1a2436
-}
-.card h3{font-size:14px;margin:0;font-weight:700}
-.card p{font-size:12px;color:var(--muted);margin:0 0 15px}
-textarea{
- display:block;width:100%;min-height:108px;resize:vertical;
- padding:12px;background:#0b111b;border:1px solid #293548;
- border-radius:8px;color:var(--text);font:12px/1.6 monospace;
- outline:none
-}
-input[type=color]{width:100%;height:43px;border:1px solid var(--border);
- border-radius:8px;background:#0b111b;padding:4px;cursor:pointer}
-button{
- border:0;border-radius:7px;padding:9px 13px;
- background:var(--accent2);color:#fff;font:600 12px 'DM Sans',sans-serif;
- cursor:pointer;transition:.2s
-}
-button:hover{background:#91a0ff}
-button.secondary{background:#202b3e;border:1px solid #35435a;color:#dce4f2}
-button.secondary:hover{background:#2c3b53}
-.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
-.output{
- color:#aab8ff;font-size:12px;margin-top:11px;
- overflow-wrap:anywhere;white-space:pre-wrap;min-height:18px
-}
-.stats{color:#9caac0;font-size:11px;margin-top:10px}
-.hidden{display:none!important}
-.wide{grid-column:span 1}
-.preview{
- background:#0b111b;border:1px solid var(--border);
- border-radius:8px;padding:12px;margin-top:10px;
- min-height:50px;overflow-wrap:anywhere;font-size:13px
-}
-.preview h1,.preview h2,.preview h3{letter-spacing:normal}
-.preview h1{font-size:23px}
-.preview h2{font-size:19px}
-.preview h3{font-size:16px}
-.empty{text-align:center;color:var(--muted);padding:40px;display:none}
-footer{
- border-top:1px solid var(--border);padding:26px 20px;
- text-align:center;color:#77869c;font-size:12px
-}
-footer strong{color:#aebbd0}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:570px){
- header{height:62px;padding:0 18px}
- main{padding:40px 16px 55px}
- .grid{grid-template-columns:1fr}
- h1{letter-spacing:-1.4px}
- .card{padding:18px}
- .section-head span{display:none}
-}
+:root{--bg:#0c1018;--panel:#121925;--panel2:#171f2d;--border:#273244;--text:#edf1f8;--muted:#8996a9;--accent:#8b9cff;--accent2:#7185ef;--success:#65c99a;--danger:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',Arial,sans-serif;line-height:1.6}
+header{height:70px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 max(calc((100% - 1120px)/2),24px);background:#0e141e;position:sticky;top:0;z-index:5}
+.logo{font-size:21px;font-weight:800;letter-spacing:-.7px}.logo span{color:var(--accent)}nav a{color:#b3bfd0;text-decoration:none;font-size:13px}nav a:hover{color:white}
+main{max-width:1120px;margin:auto;padding:54px 24px 70px}.hero{text-align:center;margin-bottom:42px}.eyebrow{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(34px,5vw,49px);line-height:1.15;letter-spacing:-2px;margin:14px 0}h1 span{color:var(--accent)}.hero p{color:var(--muted);font-size:15px;margin:12px 0 24px}
+.search-wrap{max-width:490px;margin:auto;position:relative}.search-wrap input{width:100%;padding:14px 17px 14px 43px;background:var(--panel);border:1px solid var(--border);border-radius:9px;color:white;font:inherit;font-size:13px;outline:none}.search-wrap input:focus,textarea:focus{border-color:var(--accent)}.search-icon{position:absolute;left:16px;top:11px;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.section-head h2{font-size:16px;margin:0}.section-head span{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px;min-width:0;transition:border-color .2s,transform .2s}.card:hover{border-color:#53658b;transform:translateY(-2px)}
+.card-top{display:flex;align-items:center;gap:11px;margin-bottom:7px}.icon{width:34px;height:34px;display:grid;place-items:center;border:1px solid #34415a;border-radius:9px;color:var(--accent);font-size:15px;background:#1a2436;flex:0 0 auto}.card h3{font-size:14px;margin:0;font-weight:700}.card p{font-size:12px;color:var(--muted);margin:0 0 15px}
+textarea{display:block;width:100%;min-height:108px;resize:vertical;padding:12px;background:#0b111b;border:1px solid #293548;border-radius:8px;color:var(--text);font:12px/1.6 monospace;outline:none}
+input[type=color]{width:100%;height:43px;border:1px solid var(--border);border-radius:8px;background:#0b111b;padding:4px;cursor:pointer}
+input[type=text],input[type=number],input[type=datetime-local],select{width:100%;padding:10px 11px;background:#0b111b;border:1px solid #293548;border-radius:8px;color:var(--text);font:12px 'DM Sans',sans-serif;outline:none}
+button{border:0;border-radius:7px;padding:9px 13px;background:var(--accent2);color:#fff;font:600 12px 'DM Sans',sans-serif;cursor:pointer;transition:.2s}button:hover{background:#91a0ff}button.secondary{background:#202b3e;border:1px solid #35435a;color:#dce4f2}button.secondary:hover{background:#2c3b53}
+.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.output{color:#aab8ff;font-size:12px;margin-top:11px;overflow-wrap:anywhere;white-space:pre-wrap;min-height:18px}.stats{color:#9caac0;font-size:11px;margin-top:10px}.hidden{display:none!important}
+.preview{background:#0b111b;border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:10px;min-height:50px;overflow-wrap:anywhere;font-size:13px}.preview h1,.preview h2,.preview h3{letter-spacing:normal}.preview h1{font-size:23px}.preview h2{font-size:19px}.preview h3{font-size:16px}
+.empty{text-align:center;color:var(--muted);padding:40px;display:none}.field-label{display:block;color:var(--muted);font-size:11px;margin:8px 0 5px}.inline-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+footer{border-top:1px solid var(--border);padding:26px 20px;text-align:center;color:#77869c;font-size:12px}footer strong{color:#aebbd0}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:570px){header{height:62px;padding:0 18px}main{padding:40px 16px 55px}.grid{grid-template-columns:1fr}h1{letter-spacing:-1.4px}.card{padding:18px}.section-head span{display:none}}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">DevTools <span>Lite.</span></div>
- <nav><a href="https://github.com/sonicrunners068-maker/devtools-lite" target="_blank">GitHub ↗</a></nav>
-</header>
-
+<header><div class="logo">DevTools <span>Lite.</span></div><nav><a href="https://github.com/sonicrunners068-maker/devtools-lite" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
 <main>
-<section class="hero">
- <div class="eyebrow">Developer Toolkit</div>
- <h1>Build smarter.<br><span>Work faster.</span></h1>
- <p>Günlük geliştirme işleriniz için basit, hızlı ve ücretsiz araçlar.</p>
- <div class="search-wrap">
-  <span class="search-icon">⌕</span>
-  <input id="search" placeholder="Bir araç ara..." oninput="filterTools()">
- </div>
-</section>
-
-<div class="section-head">
- <h2>Geliştirici araçları</h2>
- <span id="toolCount">8 araç</span>
-</div>
-
+<section class="hero"><div class="eyebrow">Developer Toolkit</div><h1>Build smarter.<br><span>Work faster.</span></h1><p>Günlük geliştirme işleriniz için basit, hızlı ve ücretsiz araçlar.</p><div class="search-wrap"><span class="search-icon">⌕</span><input id="search" placeholder="Bir araç ara..." oninput="filterTools()" aria-label="Araç ara"></div></section>
+<div class="section-head"><h2>Geliştirici araçları</h2><span id="toolCount">16 araç</span></div>
 <section class="grid" id="tools">
-
-<div class="card" data-name="json formatter biçimlendirici">
- <div class="card-top"><div class="icon">{ }</div><h3>JSON Formatter</h3></div>
- <p>JSON verilerinizi düzenleyin ve doğrulayın.</p>
- <textarea id="json" placeholder='{"name":"DevTools","active":true}'></textarea>
- <div class="actions"><button onclick="formatJSON()">Biçimlendir</button><button class="secondary" onclick="copyValue('json')">Kopyala</button></div>
- <div class="output" id="jsonOut"></div>
-</div>
-
-<div class="card" data-name="base64 encoder decoder dönüştürücü">
- <div class="card-top"><div class="icon">⇄</div><h3>Base64 Converter</h3></div>
- <p>Metinleri Base64 formatına dönüştürün.</p>
- <textarea id="base" placeholder="Metninizi buraya girin..."></textarea>
- <div class="actions"><button onclick="base64(true)">Kodla</button><button class="secondary" onclick="base64(false)">Çöz</button><button class="secondary" onclick="copyValue('base')">Kopyala</button></div>
- <div class="output" id="baseOut"></div>
-</div>
-
-<div class="card" data-name="text counter metin sayacı kelime karakter">
- <div class="card-top"><div class="icon">Aa</div><h3>Text Counter</h3></div>
- <p>Karakter, kelime ve satır sayısını hesaplayın.</p>
- <textarea id="textInput" placeholder="Yazmaya başlayın..." oninput="countText()"></textarea>
- <div class="stats" id="countOut">Karakter: 0 · Kelime: 0 · Satır: 0</div>
-</div>
-
-<div class="card" data-name="url encoder decoder">
- <div class="card-top"><div class="icon">↗</div><h3>URL Converter</h3></div>
- <p>URL metinlerini kodlayın veya çözün.</p>
- <textarea id="urlInput" placeholder="URL metnini girin..."></textarea>
- <div class="actions"><button onclick="convertURL(true)">Kodla</button><button class="secondary" onclick="convertURL(false)">Çöz</button><button class="secondary" onclick="copyValue('urlInput')">Kopyala</button></div>
- <div class="output" id="urlOut"></div>
-</div>
-
-<div class="card" data-name="uuid generator oluşturucu">
- <div class="card-top"><div class="icon">✧</div><h3>UUID Generator</h3></div>
- <p>Benzersiz tanımlayıcılar oluşturun.</p>
- <textarea id="uuidOut" readonly placeholder="UUID burada görünecek..."></textarea>
- <div class="actions"><button onclick="makeUUID()">UUID oluştur</button><button class="secondary" onclick="copyValue('uuidOut')">Kopyala</button></div>
-</div>
-
-<div class="card" data-name="color converter renk hex rgb">
- <div class="card-top"><div class="icon">◉</div><h3>Color Converter</h3></div>
- <p>HEX renklerini RGB değerlerine dönüştürün.</p>
- <input id="color" type="color" value="#8295ff">
- <div class="actions"><button onclick="convertColor()">Dönüştür</button></div>
- <div class="output" id="colorOut">HEX: #8295FF</div>
-</div>
-
-<div class="card" data-name="css gradient gradient generator">
- <div class="card-top"><div class="icon">◒</div><h3>CSS Gradient</h3></div>
- <p>CSS için renk geçişleri oluşturun.</p>
- <div style="display:flex;gap:12px;margin-bottom:12px">
-  <div style="flex:1"><label style="font-size:11px;color:var(--muted)">Renk 1</label><input type="color" id="grad1" value="#7185ef"></div>
-  <div style="flex:1"><label style="font-size:11px;color:var(--muted)">Renk 2</label><input type="color" id="grad2" value="#a17cf4"></div>
- </div>
- <div id="gradientPreview" style="height:55px;border-radius:8px;border:1px solid var(--border)"></div>
- <div class="actions"><button onclick="makeGradient()">CSS oluştur</button><button class="secondary" onclick="copyGradient()">CSS kopyala</button></div>
- <div class="output" id="gradientOut"></div>
-</div>
-
-<div class="card" data-name="markdown preview markdown editor">
- <div class="card-top"><div class="icon">M↓</div><h3>Markdown Preview</h3></div>
- <p>Markdown metninizin önizlemesini görün.</p>
- <textarea id="markdown" placeholder="# Merhaba&#10;&#10;Markdown metninizi yazın..." oninput="previewMarkdown()"></textarea>
- <div class="preview" id="markdownPreview">Önizleme burada görünecek.</div>
-</div>
-
+<div class="card" data-name="json formatter biçimlendirici validate doğrula"><div class="card-top"><div class="icon">{ }</div><h3>JSON Formatter</h3></div><p>JSON verilerinizi düzenleyin ve doğrulayın.</p><textarea id="json" placeholder='{"name":"DevTools","active":true}'></textarea><div class="actions"><button onclick="formatJSON()">Biçimlendir</button><button class="secondary" onclick="copyValue('json')">Kopyala</button></div><div class="output" id="jsonOut"></div></div>
+<div class="card" data-name="base64 encoder decoder dönüştürücü"><div class="card-top"><div class="icon">⇄</div><h3>Base64 Converter</h3></div><p>Metinleri Base64 formatına dönüştürün.</p><textarea id="base" placeholder="Metninizi buraya girin..."></textarea><div class="actions"><button onclick="base64Convert(true)">Kodla</button><button class="secondary" onclick="base64Convert(false)">Çöz</button><button class="secondary" onclick="copyValue('base')">Kopyala</button></div><div class="output" id="baseOut"></div></div>
+<div class="card" data-name="text counter metin sayacı kelime karakter"><div class="card-top"><div class="icon">Aa</div><h3>Text Counter</h3></div><p>Karakter, kelime ve satır sayısını hesaplayın.</p><textarea id="textInput" placeholder="Yazmaya başlayın..." oninput="countText()"></textarea><div class="stats" id="countOut">Karakter: 0 · Kelime: 0 · Satır: 0</div></div>
+<div class="card" data-name="url encoder decoder dönüştürücü"><div class="card-top"><div class="icon">↗</div><h3>URL Converter</h3></div><p>URL metinlerini kodlayın veya çözün.</p><textarea id="urlInput" placeholder="URL metnini girin..."></textarea><div class="actions"><button onclick="convertURL(true)">Kodla</button><button class="secondary" onclick="convertURL(false)">Çöz</button><button class="secondary" onclick="copyValue('urlInput')">Kopyala</button></div><div class="output" id="urlOut"></div></div>
+<div class="card" data-name="uuid generator oluşturucu"><div class="card-top"><div class="icon">✧</div><h3>UUID Generator</h3></div><p>Benzersiz tanımlayıcılar oluşturun.</p><textarea id="uuidOut" readonly placeholder="UUID burada görünecek..."></textarea><div class="actions"><button onclick="makeUUID()">UUID oluştur</button><button class="secondary" onclick="copyValue('uuidOut')">Kopyala</button></div></div>
+<div class="card" data-name="color converter renk hex rgb"><div class="card-top"><div class="icon">◉</div><h3>Color Converter</h3></div><p>HEX renklerini RGB değerlerine dönüştürün.</p><input id="color" type="color" value="#8295ff"><div class="actions"><button onclick="convertColor()">Dönüştür</button></div><div class="output" id="colorOut">HEX: #8295FF</div></div>
+<div class="card" data-name="css gradient gradient generator"><div class="card-top"><div class="icon">◒</div><h3>CSS Gradient</h3></div><p>CSS için renk geçişleri oluşturun.</p><div class="inline-fields"><div><label class="field-label">Renk 1</label><input type="color" id="grad1" value="#7185ef"></div><div><label class="field-label">Renk 2</label><input type="color" id="grad2" value="#a17cf4"></div></div><div id="gradientPreview" style="height:55px;border-radius:8px;border:1px solid var(--border);margin-top:12px"></div><div class="actions"><button onclick="makeGradient()">CSS oluştur</button><button class="secondary" onclick="copyText('gradientOut')">CSS kopyala</button></div><div class="output" id="gradientOut"></div></div>
+<div class="card" data-name="markdown preview markdown editor"><div class="card-top"><div class="icon">M↓</div><h3>Markdown Preview</h3></div><p>Markdown metninizin önizlemesini görün.</p><textarea id="markdown" placeholder="# Merhaba&#10;&#10;Markdown metninizi yazın..." oninput="previewMarkdown()"></textarea><div class="preview" id="markdownPreview">Önizleme burada görünecek.</div></div>
+<div class="card" data-name="jwt decoder token decode"><div class="card-top"><div class="icon">JWT</div><h3>JWT Decoder</h3></div><p>JWT başlığını ve payload bölümünü çözümleyin. İmza doğrulaması yapmaz.</p><textarea id="jwt" placeholder="eyJhbGciOi..."></textarea><div class="actions"><button onclick="decodeJWT()">Token çöz</button><button class="secondary" onclick="copyValue('jwt')">Kopyala</button></div><div class="output" id="jwtOut"></div></div>
+<div class="card" data-name="html formatter beautifier biçimlendirici"><div class="card-top"><div class="icon">&lt;/&gt;</div><h3>HTML Formatter</h3></div><p>HTML kodunu okunabilir girintilerle düzenleyin.</p><textarea id="htmlCode" placeholder="<div><h1>Hello</h1></div>"></textarea><div class="actions"><button onclick="formatMarkup('htmlCode','htmlOut')">Biçimlendir</button><button class="secondary" onclick="copyValue('htmlCode')">Kopyala</button></div><div class="output" id="htmlOut"></div></div>
+<div class="card" data-name="css formatter beautifier biçimlendirici"><div class="card-top"><div class="icon">#</div><h3>CSS Formatter</h3></div><p>CSS kurallarını satır satır düzenleyin.</p><textarea id="cssCode" placeholder=".card{color:white;padding:12px}"></textarea><div class="actions"><button onclick="formatCSS()">Biçimlendir</button><button class="secondary" onclick="copyValue('cssCode')">Kopyala</button></div><div class="output" id="cssOut"></div></div>
+<div class="card" data-name="javascript formatter js beautifier biçimlendirici"><div class="card-top"><div class="icon">JS</div><h3>JavaScript Formatter</h3></div><p>Basit JavaScript kodlarını okunabilir girintilerle düzenleyin.</p><textarea id="jsCode" placeholder="function hello(){console.log('Hi')}"></textarea><div class="actions"><button onclick="formatJS()">Biçimlendir</button><button class="secondary" onclick="copyValue('jsCode')">Kopyala</button></div><div class="output" id="jsOut"></div></div>
+<div class="card" data-name="timestamp converter unix date zaman"><div class="card-top"><div class="icon">◷</div><h3>Timestamp Converter</h3></div><p>Unix timestamp değerini tarih ve saate dönüştürün.</p><input id="timestamp" type="number" placeholder="Örn. 1767225600"><div class="actions"><button onclick="convertTimestamp()">Tarihe dönüştür</button><button class="secondary" onclick="setNow()">Şimdiki zamanı al</button></div><div class="output" id="timestampOut"></div></div>
+<div class="card" data-name="regex tester regular expression test"><div class="card-top"><div class="icon">.*</div><h3>Regex Tester</h3></div><p>Düzenli ifadeleri metin üzerinde test edin.</p><label class="field-label">Regex</label><input id="regexPattern" type="text" placeholder="\\d+"><label class="field-label">Test metni</label><textarea id="regexText" placeholder="Test edilecek metin..." style="min-height:75px"></textarea><div class="actions"><button onclick="testRegex()">Test et</button></div><div class="output" id="regexOut"></div></div>
+<div class="card" data-name="password generator şifre parola"><div class="card-top"><div class="icon">⌑</div><h3>Password Generator</h3></div><p>Tarayıcınızda rastgele güçlü parola üretin.</p><label class="field-label">Uzunluk</label><input id="passLength" type="number" min="8" max="64" value="20"><div class="actions"><button onclick="generatePassword()">Parola üret</button><button class="secondary" onclick="copyValue('passwordOut')">Kopyala</button></div><textarea id="passwordOut" readonly placeholder="Üretilen parola burada görünür..." style="margin-top:10px;min-height:65px"></textarea><div class="output" id="passwordMsg"></div></div>
+<div class="card" data-name="qr code generator qr kod oluşturucu"><div class="card-top"><div class="icon">▦</div><h3>QR Code Generator</h3></div><p>Metin veya bağlantı için QR kodu oluşturun. İnternet bağlantısı gerekir.</p><textarea id="qrText" placeholder="Metin veya URL girin..." style="min-height:75px"></textarea><div class="actions"><button onclick="generateQR()">QR oluştur</button></div><div class="preview" style="text-align:center"><img id="qrImage" alt="Oluşturulan QR kod" style="display:none;max-width:220px;width:100%;background:white;padding:8px;border-radius:6px"><div id="qrHint" class="stats">QR kod burada görünecek.</div></div></div>
 </section>
 <div class="empty" id="empty">Aramanızla eşleşen araç bulunamadı.</div>
 </main>
-
-<footer>
- <strong>DevTools Lite</strong> · Açık kaynak geliştirici araçları<br>
- <span style="display:inline-block;margin-top:6px">Ücretsiz. Basit. Herkes için.</span>
-</footer>
-
+<footer><strong>DevTools Lite</strong> · Açık kaynak geliştirici araçları<br><span style="display:inline-block;margin-top:6px">Ücretsiz. Basit. Herkes için.</span></footer>
 <script>
-function formatJSON(){
- const el=document.getElementById('json'),out=document.getElementById('jsonOut');
- try{el.value=JSON.stringify(JSON.parse(el.value),null,2);out.textContent='✓ Geçerli JSON';}
- catch(e){out.textContent='Geçersiz JSON: '+e.message;}
-}
-function base64(encode){
- const el=document.getElementById('base');
- try{
- el.value=encode?btoa(unescape(encodeURIComponent(el.value))):decodeURIComponent(escape(atob(el.value)));
- document.getElementById('baseOut').textContent='✓ İşlem tamamlandı';
- }catch(e){document.getElementById('baseOut').textContent='Geçersiz giriş veya Base64 verisi.';}
-}
-function countText(){
- const t=document.getElementById('textInput').value;
- const words=t.trim()?t.trim().split(/\s+/u).length:0;
- document.getElementById('countOut').textContent=
- `Karakter: ${[...t].length} · Kelime: ${words} · Satır: ${t?t.split('\n').length:0}`;
-}
-function convertURL(encode){
- const el=document.getElementById('urlInput');
- try{
- el.value=encode?encodeURIComponent(el.value):decodeURIComponent(el.value);
- document.getElementById('urlOut').textContent='✓ İşlem tamamlandı';
- }catch(e){document.getElementById('urlOut').textContent='Geçersiz URL kodlaması.';}
-}
-function makeUUID(){
- document.getElementById('uuidOut').value=crypto.randomUUID();
-}
-function convertColor(){
- const hex=document.getElementById('color').value;
- const n=parseInt(hex.slice(1),16);
- document.getElementById('colorOut').textContent=`HEX: ${hex.toUpperCase()}\nRGB: ${n>>16}, ${(n>>8)&255}, ${n&255}`;
-}
-function makeGradient(){
- const a=document.getElementById('grad1').value;
- const b=document.getElementById('grad2').value;
- const css=`background: linear-gradient(135deg, ${a}, ${b});`;
- document.getElementById('gradientPreview').style.background=`linear-gradient(135deg,${a},${b})`;
- document.getElementById('gradientOut').textContent=css;
-}
-function copyGradient(){
- if(!document.getElementById('gradientOut').textContent)makeGradient();
- navigator.clipboard.writeText(document.getElementById('gradientOut').textContent);
- document.getElementById('gradientOut').textContent+=' ✓ Copied';
-}
-async function copyValue(id){
- const el=document.getElementById(id);
- try{
- await navigator.clipboard.writeText(el.value);
- const out=document.getElementById(id+'Out');
- if(out)out.textContent='✓ Kopyalandı';
- }catch(e){alert('Kopyalama başarısız. Metni elle seçebilirsiniz.');}
-}
-function filterTools(){
- const q=document.getElementById('search').value.toLowerCase();
- let count=0;
- document.querySelectorAll('.card').forEach(card=>{
- const show=card.dataset.name.toLowerCase().includes(q);
- card.classList.toggle('hidden',!show);
- if(show)count++;
- });
- document.getElementById('empty').style.display=count?'none':'block';
- document.getElementById('toolCount').textContent=count+' araç';
-}
-function previewMarkdown(){
- const input=document.getElementById('markdown').value;
- let html=input.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
- html=html.replace(/^### (.*)$/gm,'<h3>$1</h3>')
- .replace(/^## (.*)$/gm,'<h2>$1</h2>')
- .replace(/^# (.*)$/gm,'<h1>$1</h1>')
- .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
- .replace(/\*(.*?)\*/g,'<em>$1</em>')
- .replace(/`(.*?)`/g,'<code>$1</code>')
- .replace(/\n/g,'<br>');
- document.getElementById('markdownPreview').innerHTML=html||'Önizleme burada görünecek.';
-}
-document.getElementById('grad1').addEventListener('input',makeGradient);
-document.getElementById('grad2').addEventListener('input',makeGradient);
-makeGradient();
+const $=id=>document.getElementById(id);
+function setStatus(id,msg,ok=true){$(id).textContent=(ok?'✓ ':'⚠ ')+msg;$(id).style.color=ok?'var(--success)':'var(--danger)'}
+function formatJSON(){try{$('json').value=JSON.stringify(JSON.parse($('json').value),null,2);setStatus('jsonOut','Geçerli JSON')}catch(e){setStatus('jsonOut','Geçersiz JSON: '+e.message,false)}}
+function base64Convert(encode){try{$('base').value=encode?btoa(unescape(encodeURIComponent($('base').value))):decodeURIComponent(escape(atob($('base').value.trim())));setStatus('baseOut','İşlem tamamlandı')}catch(e){setStatus('baseOut','Geçersiz giriş veya Base64 verisi.',false)}}
+function countText(){const t=$('textInput').value;const words=t.trim()?t.trim().split(/\s+/u).length:0;$('countOut').textContent=`Karakter: ${[...t].length} · Kelime: ${words} · Satır: ${t?t.split('\n').length:0}`}
+function convertURL(encode){try{$('urlInput').value=encode?encodeURIComponent($('urlInput').value):decodeURIComponent($('urlInput').value);setStatus('urlOut','İşlem tamamlandı')}catch(e){setStatus('urlOut','Geçersiz URL kodlaması.',false)}}
+function makeUUID(){if(crypto.randomUUID){$('uuidOut').value=crypto.randomUUID()}else{$('uuidOut').value='xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)})}}
+function convertColor(){const hex=$('color').value,n=parseInt(hex.slice(1),16);$('colorOut').textContent=`HEX: ${hex.toUpperCase()}\nRGB: ${n>>16}, ${(n>>8)&255}, ${n&255}`}
+function makeGradient(){const a=$('grad1').value,b=$('grad2').value;$('gradientPreview').style.background=`linear-gradient(135deg,${a},${b})`;$('gradientOut').textContent=`background: linear-gradient(135deg, ${a}, ${b});`}
+function previewMarkdown(){let s=$('markdown').value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');s=s.replace(/^### (.*)$/gm,'<h3>$1</h3>').replace(/^## (.*)$/gm,'<h2>$1</h2>').replace(/^# (.*)$/gm,'<h1>$1</h1>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\*(.*?)\*/g,'<em>$1</em>').replace(/`(.*?)`/g,'<code>$1</code>').replace(/\n/g,'<br>');$('markdownPreview').innerHTML=s||'Önizleme burada görünecek.'}
+function decodeJWT(){try{const p=$('jwt').value.trim().split('.');if(p.length!==3)throw Error('JWT üç bölümden oluşmalıdır.');const decode=s=>JSON.stringify(JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(s.length/4)*4,'='))))),null,2);$('jwtOut').textContent='HEADER\n'+decode(p[0])+'\n\nPAYLOAD\n'+decode(p[1])+'\n\nNot: Bu araç imzayı doğrulamaz.'}catch(e){setStatus('jwtOut','Token çözümlenemedi: '+e.message,false)}}
+function formatMarkup(inputId,outId){let s=$(inputId).value.trim();if(!s){setStatus(outId,'Önce HTML kodu girin.',false);return}let indent=0;s=s.replace(/>\s*</g,'>\n<').split('\n').map(line=>{line=line.trim();if(/^<\/.+>/.test(line))indent=Math.max(0,indent-1);const result='  '.repeat(indent)+line;if(/^<[^!?/][^>]*[^/]?>$/.test(line)&&!/<\/[^>]+>$/.test(line)&&!/^<(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)\b/i.test(line))indent++;return result}).join('\n');$(inputId).value=s;setStatus(outId,'Biçimlendirildi')}
+function formatCSS(){let s=$('cssCode').value.trim();if(!s){setStatus('cssOut','Önce CSS kodu girin.',false);return}s=s.replace(/\s*{\s*/g,' {\n  ').replace(/\s*;\s*/g,';\n  ').replace(/\s*}\s*/g,'\n}\n').replace(/,\s*/g,',\n').replace(/\n\s*\n/g,'\n').trim();$('cssCode').value=s;setStatus('cssOut','Biçimlendirildi')}
+function formatJS(){let s=$('jsCode').value.trim();if(!s){setStatus('jsOut','Önce JavaScript kodu girin.',false);return}let out='',level=0,inS=null,escape=false;for(let i=0;i<s.length;i++){const c=s[i];if(inS){out+=c;if(escape)escape=false;else if(c==='\\')escape=true;else if(c===inS)inS=null;continue}if(c==='"'||c==="'"||c==='`'){inS=c;out+=c}else if(c==='{'){out=out.trimEnd()+' {\n'+'  '.repeat(++level)}else if(c==='}'){level=Math.max(0,level-1);out=out.trimEnd()+'\n'+'  '.repeat(level)+'}\n'+'  '.repeat(level)}else if(c===';'){out+=';\n'+'  '.repeat(level)}else if(c===','){out+=', '}else{out+=c}}$('jsCode').value=out.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();setStatus('jsOut','Biçimlendirildi (temel düzenleyici)')}
+function convertTimestamp(){const n=Number($('timestamp').value);if(!Number.isFinite(n)||$('timestamp').value.trim()===''){setStatus('timestampOut','Geçerli bir timestamp girin.',false);return}const d=new Date(Math.abs(n)<1e12?n*1000:n);if(Number.isNaN(d.getTime())){setStatus('timestampOut','Tarih aralığı geçersiz.',false);return}$('timestampOut').textContent=d.toLocaleString('tr-TR',{dateStyle:'full',timeStyle:'long'})+'\nISO: '+d.toISOString()}
+function setNow(){$('timestamp').value=Math.floor(Date.now()/1000);convertTimestamp()}
+function testRegex(){try{const re=new RegExp($('regexPattern').value,'g');const text=$('regexText').value;const matches=[...text.matchAll(re)];$('regexOut').textContent=matches.length?`${matches.length} eşleşme:\n`+matches.map(m=>`• "${m[0]}" (konum: ${m.index})`).join('\n'):'Eşleşme bulunamadı.'}catch(e){setStatus('regexOut','Regex hatası: '+e.message,false)}}
+function generatePassword(){const len=Math.max(8,Math.min(64,Number($('passLength').value)||20));$('passLength').value=len;const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*+-_';const data=new Uint32Array(len);crypto.getRandomValues(data);$('passwordOut').value=Array.from(data,x=>chars[x%chars.length]).join('');setStatus('passwordMsg',`${len} karakterli parola üretildi.`)}
+function generateQR(){const value=$('qrText').value.trim();if(!value){$('qrHint').textContent='Önce metin veya URL girin.';return}const img=$('qrImage');img.src='https://api.qrserver.com/v1/create-qr-code/?size=240x240&data='+encodeURIComponent(value);img.style.display='inline-block';$('qrHint').textContent='QR kod oluşturuldu. Görsel için internet bağlantısı gerekir.';img.onerror=()=>{$('qrHint').textContent='QR servisine ulaşılamadı.';img.style.display='none'}}
+async function copyValue(id){const el=$(id);const value=('value'in el)?el.value:el.textContent;try{await navigator.clipboard.writeText(value);const out=$(id+'Out');if(out&&out!==el)out.textContent='✓ Kopyalandı'}catch(e){if(el.select){el.select();document.execCommand('copy')}else alert('Kopyalama başarısız. Metni elle seçebilirsiniz.')}}
+async function copyText(id){try{await navigator.clipboard.writeText($(id).textContent);setStatus(id,'Kopyalandı')}catch(e){setStatus(id,'Kopyalama başarısız.',false)}}
+function filterTools(){const q=$('search').value.toLocaleLowerCase('tr');let count=0;document.querySelectorAll('.card').forEach(card=>{const show=card.dataset.name.toLocaleLowerCase('tr').includes(q);card.classList.toggle('hidden',!show);if(show)count++});$('empty').style.display=count?'none':'block';$('toolCount').textContent=count+' araç'}
+$('grad1').addEventListener('input',makeGradient);$('grad2').addEventListener('input',makeGradient);makeGradient();
 </script>
 </body>
 </html>
